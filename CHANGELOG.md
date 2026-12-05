@@ -2,7 +2,7 @@
 
 Все перечисленные изменения в релизе.
 
-## [v1.0.2](https://github.com/Alfa-ao/AA_AvatarDamageAlert/releases/tag/v1.0.2)
+## [v1.1.1](https://github.com/Alfa-ao/AA_AvatarDamageAlert/releases/tag/v1.1.1)
 
 - Фикс `18.0.00.20`.
 - Перевод аддона с `PvP` to `All`.
