@@ -6,7 +6,7 @@
         <name href="AddonName.txt" />
         <description href="AddonDescription.txt" />
         <author>Alfa-ao</author>
-        <version>1.1.0</version>
+        <version>1.1.1</version>
         <apiVersion>18000000</apiVersion>
         <useCommonScripts>true</useCommonScripts>
     </userAddonInfo>
