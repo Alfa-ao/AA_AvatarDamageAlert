@@ -2,9 +2,14 @@
 
 Все перечисленные изменения в релизе.
 
+## [v1.0.2](https://github.com/Alfa-ao/AA_AvatarDamageAlert/releases/tag/v1.0.2)
 
+- Фикс `18.0.00.20`.
+- Перевод аддона с `PvP` to `All`.
+- Зависимости:
+    - `DnDManager` обновлён до `v1.5.0`
 
-## [v1.0.1](https://github.com/Alfa-ao/AA_AvatarDamagePvPAlert/releases/tag/v1.0.1)
+## [v1.0.1](https://github.com/Alfa-ao/AA_AvatarDamageAlert/releases/tag/v1.0.1)
 
 ### Added
 
@@ -16,7 +21,7 @@
 
 
 
-## [v1.0.1](https://github.com/Alfa-ao/AA_AvatarDamagePvPAlert/releases/tag/v1.0.1)
+## [v1.0.1](https://github.com/Alfa-ao/AA_AvatarDamageAlert/releases/tag/v1.0.1)
 
 ### Added
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <WidgetForm>
-	<Name>AA_AvatarDamagePvPAlert</Name>
+	<Name>AA_AvatarDamageAlert</Name>
 	<Priority>20000</Priority>
 	<Children>
 		<Item href="Panel.(WidgetPanel).xdb" />

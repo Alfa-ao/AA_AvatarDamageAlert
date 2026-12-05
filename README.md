@@ -1,9 +1,9 @@
-# AA_AvatarDamagePvPAlert
+# AA_AvatarDamageAlert
 
-Аддон для PvP. Уведомляет когда вас атакуют противники. Аллоды Онлайн.
+Аддон уведомляет когда вас атакуют противники. Аллоды Онлайн.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Alfa-ao/AA_AvatarDamagePvPAlert/refs/heads/main/AA_AvatarDamagePvPAlert.png">
+  <img src="https://raw.githubusercontent.com/Alfa-ao/AA_AvatarDamageAlert/refs/heads/main/AA_AvatarDamageAlert.png">
 </p>
 
 ## Возможности
@@ -12,8 +12,8 @@
 
 ## Установка
 
-Скачать последний релиз: **[Download](https://github.com/Alfa-ao/AA_AvatarDamagePvPAlert/releases/latest)**
+Скачать последний релиз: **[Download](https://github.com/Alfa-ao/AA_AvatarDamageAlert/releases/latest)**
 
 ## Список изменений
 
-Лог изменений **[тык](https://github.com/Alfa-ao/AA_AvatarDamagePvPAlert/blob/main/CHANGELOG.md)**
+Лог изменений **[тык](https://github.com/Alfa-ao/AA_AvatarDamageAlert/blob/main/CHANGELOG.md)**

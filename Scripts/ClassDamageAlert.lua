@@ -17,18 +17,20 @@ local CLOSE_DELAY = FADE_EFFECT_TIME + 100
 --------------------------------------------------------------------------------
 -- Интервал проверки списка противников в миллисекундах
 local CHECK_INTERVAL_MS = 100
+-- Лимит показа игроков
+local PLAYERS_LIMIT = 3
 --------------------------------------------------------------------------------
 local localization = common.GetLocalization()
 --------------------------------------------------------------------------------
--- Склонение слова противник
+-- Склонение слова "противник"
 local function GetPluralForm( count )
     local n10 = count % 10
     local n100 = count % 100
-    
+
     if n10 == 1 and n100 ~= 11 then
         return GetAddonText( localization, "TEXT_ALERT1" )
     end
-    
+
     return GetAddonText( localization, "TEXT_ALERT2" )
 end
 --------------------------------------------------------------------------------
@@ -37,10 +39,33 @@ Class( "DamageAlert", advWidgetObjectMonitor() )
 function DamageAlert:Init()
     self.deferredCallId = false
     self.updateTimerId = false
-    self.start = false
+    self.inCombat = false
     self.enemies = {}
+
+    advWidgetObjectMonitor.Init( self )
     
-    return advWidgetObjectMonitor.Init( self )
+    self:CreateCustomHandlersTable( "Combat", false )
+
+    return self
+end
+--------------------------------------------------------------------------------
+function DamageAlert:Destroy()
+    self:StopTimers()
+
+    return advWidgetObjectMonitor.Destroy( self )
+end
+--------------------------------------------------------------------------------
+-- Сброс отложенных вызовов
+function DamageAlert:StopTimers()
+    if self.deferredCallId then
+        self:CancelDeferredCall( self.deferredCallId )
+        self.deferredCallId = false
+    end
+
+    if self.updateTimerId then
+        self:CancelDeferredCall( self.updateTimerId )
+        self.updateTimerId = false
+    end
 end
 --------------------------------------------------------------------------------
 -- Обновление уведомления
@@ -49,67 +74,18 @@ function DamageAlert:Update()
         self:CancelDeferredCall( self.deferredCallId )
         self.deferredCallId = false
     end
-    
-    if self.object then
-        self:SetVal( "value", self.object )
-        self:PlayFadeEffectSequence( FADE_EFFECT_SEQUENCE )
-        
-        self.deferredCallId = self:DeferredCall( self.Close, CLOSE_DELAY )
-    else
-        self:ClearValues()
-    end
-end
---------------------------------------------------------------------------------
--- Проверка списка противников и удаление
-function DamageAlert:CheckEnemies()
-    local currentTime = common.GetMks()
-    local hasEnemies = false
-    
-    if self.updateTimerId then
-        self:CancelDeferredCall( self.updateTimerId )
-        self.updateTimerId = false
-    end
-	
-    for sourceId, data in pairs( self.enemies ) do
-        if currentTime - data.lastHitTime > ( FADE_EFFECT_TIME * 1000 ) then
-            self.enemies[ sourceId ] = nil
-        else
-            hasEnemies = true
-        end
-    end
-	
-    self:UpdateNotification()
-	
-    if hasEnemies then
-        self.updateTimerId = self:DeferredCall( self.CheckEnemies, CHECK_INTERVAL_MS )
-    end
-end
---------------------------------------------------------------------------------
--- Обновление текста уведомления
-function DamageAlert:UpdateNotification()
-    local count = table.size( self.enemies )
-	
-    if count > 0 then
-        local limit = math.min( 3, count )
-        local i = 1
-        local vtFmt = CreateVt {
-			format = GetAddonText( localization, "ALERT_TEMPLATE" ),
-            plural_form = GetPluralForm( count ),
-            count = count,
-			class1 = "alert-red-text",
-            players = "alert-players-text",
-        }
 
-        for _, enemy in pairs( self.enemies ) do
-            vtFmt:SetVal( "player" .. i,  enemy.name )
-            i = i + 1
-            if i > limit then break end
-        end
-        
-        self:Assign( vtFmt )
-    else
-        self:Assign()
+    if not self.object then
+        self:ClearValues()
+        return advWidgetObjectMonitor.Update( self )
     end
+
+    self:SetVal( "value", self.object )
+    self:PlayFadeEffectSequence( FADE_EFFECT_SEQUENCE )
+
+    self.deferredCallId = self:DeferredCall( self.Close, CLOSE_DELAY )
+
+    return advWidgetObjectMonitor.Update( self )
 end
 --------------------------------------------------------------------------------
 -- Закрытие и очистка
@@ -117,55 +93,120 @@ function DamageAlert:Close()
     return self:Assign()
 end
 --------------------------------------------------------------------------------
--- Обработка события получения урона
-function DamageAlert:OnUnitDamageReceived( eventData )
-    local myId = avatar.GetId()
-    if eventData.target ~= myId or not self.start then
-        return
+-- Обновление текста уведомления
+function DamageAlert:UpdateNotification()
+    local count = table.size( self.enemies )
+
+    if count == 0 then
+        return self:Assign()
     end
-    
-    local sourceId = eventData.source
-    if not sourceId or sourceId == myId then
-        return
-    end
-    
-    if object.IsPlayer( sourceId ) then
-        self.enemies[ sourceId ] = {
-            lastHitTime = common.GetMks(),
-            name = object.GetName( sourceId )
-        }
-        
-        self:UpdateNotification()
-        
-        if self.updateTimerId then
-            self:CancelDeferredCall( self.updateTimerId )
+
+    local vt = common.CreateValuedText {
+        format = GetAddonText( localization, "ALERT_TEMPLATE" ),
+        plural_form = GetPluralForm( count ),
+        count = count,
+        class1 = "alert-red-text",
+        players = "alert-players-text",
+    }
+
+    local index = 1
+
+    for _, enemy in pairs( self.enemies ) do
+        vt:SetVal( "player" .. index, enemy.name )
+
+        if index >= PLAYERS_LIMIT then
+            break
         end
-        
+
+        index = index + 1
+    end
+
+    return self:Assign( vt )
+end
+--------------------------------------------------------------------------------
+function DamageAlert:RestartCheckTimer()
+    if self.updateTimerId then
+        self:CancelDeferredCall( self.updateTimerId )
+    end
+
+    self.updateTimerId = self:DeferredCall( self.CheckEnemies, CHECK_INTERVAL_MS )
+end
+--------------------------------------------------------------------------------
+-- Проверка списка противников и удаление
+function DamageAlert:CheckEnemies()
+    local currentTime = common.GetMks()
+    local hasEnemies = false
+    local removed = false
+
+    self.updateTimerId = false
+
+    for sourceId, data in pairs( self.enemies ) do
+        if currentTime - data.lastHitTime > ( FADE_EFFECT_TIME * 1000 ) then
+            self.enemies[ sourceId ] = nil
+            removed = true
+        else
+            hasEnemies = true
+        end
+    end
+
+    if removed then
+        self:UpdateNotification()
+    end
+
+    if hasEnemies then
         self.updateTimerId = self:DeferredCall( self.CheckEnemies, CHECK_INTERVAL_MS )
     end
 end
 --------------------------------------------------------------------------------
--- Выход из боя и очистка
+-- Смена состояния боя
 function DamageAlert:OnUpdateCombat( eventData )
-    local myId = avatar.GetId()
-    
-    if eventData.objectId ~= myId then
-        return
-    end
-    
-    if eventData.inCombat then
-        self.start = true
-        return
-    end
-    
+    if self.inCombat == eventData.inCombat then return end
+
+    self.inCombat = eventData.inCombat
+    self:ToggleCombatEventHandlers( eventData.inCombat )
+
+    if eventData.inCombat then return end
+
     self.enemies = {}
-    self.start = false
+    self:StopTimers()
+
+    return self:Assign()
 end
 --------------------------------------------------------------------------------
+-- Обработка события получения урона
+function DamageAlert:OnUnitDamageReceived( eventData )
+    local sourceId = eventData.sourceId
+    --[[ if not object.IsPlayer( sourceId ) then return end ]]
+    
+    self.enemies[ sourceId ] = {
+        lastHitTime = common.GetMks(),
+        name = eventData.sourceName,
+    }
+
+    self:UpdateNotification()
+    self:RestartCheckTimer()
+end
+--------------------------------------------------------------------------------
+-- Бой / Закончился
 function DamageAlert:GetPassiveEventHandlers()
     return {
-        { self.OnUnitDamageReceived, "EVENT_UNIT_DAMAGE_RECEIVED" },
-        { self.OnUpdateCombat, "EVENT_OBJECT_COMBAT_STATUS_CHANGED" }
+        {
+            self.OnUpdateCombat,
+            "EVENT_OBJECT_COMBAT_STATUS_CHANGED",
+            { objectId = avatar.GetId() },
+            { cfilter = true },
+        },
     }
 end
 --------------------------------------------------------------------------------
+-- Подпись события при вступлении в бой
+function DamageAlert:GetCombatEventHandlers()
+    return {
+        {
+            self.OnUnitDamageReceived,
+            "EVENT_UNIT_DAMAGE_RECEIVED",
+            { targetId = avatar.GetId() },
+            { cfilter = true },
+        },
+    }
+end

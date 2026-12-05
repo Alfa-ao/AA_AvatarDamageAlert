@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <UIAddon>
-    <Name>AA_AvatarDamagePvPAlert</Name>
+    <Name>AA_AvatarDamageAlert</Name>
     <Form href="Widgets/Main.(WidgetForm).xdb" />
     <userAddonInfo>
         <name href="AddonName.txt" />

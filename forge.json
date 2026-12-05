@@ -1,5 +1,5 @@
 {
-    "name": "AA_AvatarDamagePvPAlert",
+    "name": "AA_AvatarDamageAlert",
     "description": "",
     "type": "Addon",
     "version": "1.1.0",
@@ -10,9 +10,9 @@
         }
     ],
     "require": {
-        "api": "17.0.01.81",
         "useCommonScripts": true,
-        "Alfa-ao/DnDManager": "v1.4.3.127"
+        "api": "18.0.00.20",
+        "Alfa-ao/DnDManager": "v1.5.0"
     },
     "files": {
         "Scripts/ClassDamageAlert.lua": 10,

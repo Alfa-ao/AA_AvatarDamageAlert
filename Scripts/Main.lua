@@ -1,7 +1,7 @@
 DamageAlert( mainForm.wtPanel.wtAlert ):Init()
 
 DnDManager:Init()
-DnDManager:Register( mainForm.wtPanel, {
+mainForm.wtPanel:Register {
     wtReacting = mainForm.wtPanel.wtDragBottomRight,
     saveToConfig = true,
-} )
+}
