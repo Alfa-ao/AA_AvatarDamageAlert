@@ -4,6 +4,6 @@
 	<Grayed>false</Grayed>
 	<BlendEffect>BLEND_EFFECT_ADD</BlendEffect>
 	<flatPlacement>false</flatPlacement>
-	<textureItem href="Highlight.(UISingleTexture).xdb"/>
+	<textureItem href="Texture/Texture.(UISingleTexture).xdb"/>
 	<Scaling>true</Scaling>
 </WidgetLayerSimpleTexture>
