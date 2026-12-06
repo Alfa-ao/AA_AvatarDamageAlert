@@ -176,6 +176,7 @@ end
 -- Обработка события получения урона
 function DamageAlert:OnUnitDamageReceived( eventData )
     local sourceId = eventData.sourceId
+    if not sourceId then return end
     --[[ if not object.IsPlayer( sourceId ) then return end ]]
     
     self.enemies[ sourceId ] = {
