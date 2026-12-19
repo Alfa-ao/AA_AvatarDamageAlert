@@ -45,6 +45,8 @@ function DamageAlert:Init()
     advWidgetObjectMonitor.Init( self )
     
     self:CreateCustomHandlersTable( "Combat", false )
+    -- Выкл RestartCheckTimer, PlayFadeEffectSequence + self.deferredCallId 
+    --self:OnUnitDamageReceived { sourceId = 1, sourceName = ToWs( "MEGA_TEST" ) }
 
     return self
 end
@@ -79,8 +81,8 @@ function DamageAlert:Update()
         self:ClearValues()
         return advWidgetObjectMonitor.Update( self )
     end
-
-    self:SetVal( "value", self.object )
+    
+    self:SetValuedText( self.object )
     self:PlayFadeEffectSequence( FADE_EFFECT_SEQUENCE )
 
     self.deferredCallId = self:DeferredCall( self.Close, CLOSE_DELAY )
@@ -176,8 +178,7 @@ end
 -- Обработка события получения урона
 function DamageAlert:OnUnitDamageReceived( eventData )
     local sourceId = eventData.sourceId
-    if not sourceId then return end
-    --[[ if not object.IsPlayer( sourceId ) then return end ]]
+    if not sourceId or not eventData.sourceName then return end
     
     self.enemies[ sourceId ] = {
         lastHitTime = common.GetMks(),

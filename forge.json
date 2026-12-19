@@ -1,21 +1,44 @@
 {
+    "version": "v2",
+    "userAddonInfo": {
+        "version": "1.1.2",
+        "author": "Alfa-ao"
+    },
     "name": "AA_AvatarDamageAlert",
-    "description": "",
     "type": "Addon",
-    "version": "1.1.1",
     "license": "MIT",
-    "authors": [
-        {
-            "name": "Alfa-ao"
-        }
-    ],
     "require": {
+        "api": "18.0.00.30",
         "useCommonScripts": true,
-        "api": "18.0.00.20",
         "Alfa-ao/DnDManager": "v1.5.0"
     },
-    "files": {
+    "ScriptFileRefs": {
         "Scripts/ClassDamageAlert.lua": 10,
         "Scripts/Main.lua": 0
+    },
+    "styleSheets": [
+        "Widgets/Styles.(WidgetCss).xdb"
+    ],
+    "textsGroups": {
+        "rus": "Texts/lang/rus/Rus.(UIRelatedTexts).xdb",
+        "eng": "Texts/lang/eng/Eng.(UIRelatedTexts).xdb"
+    },
+    "ForgeAddons": {
+        "downloads": [
+            "Scripts/*.lua",
+            "Texts/lang/eng/*.txt",
+            "Texts/lang/eng/Eng.(UIRelatedTexts).xdb",
+            "Texts/lang/rus/*.txt",
+            "Texts/lang/rus/Rus.(UIRelatedTexts).xdb",
+            "Textures/DragResize/*.xdb",
+            "Textures/DragResize/Texture/*.xdb",
+            "Textures/DragResize/Texture/Texture.(UITexture).bin",
+            "Widgets/*.xdb",
+            "Widgets/DragResize/DragBottomRight.(WidgetButton).xdb",
+            "AddonDesc.(UIAddon).xdb",
+            "AddonDescription.txt",
+            "AddonName.txt",
+            "forge.json"
+        ]
     }
 }

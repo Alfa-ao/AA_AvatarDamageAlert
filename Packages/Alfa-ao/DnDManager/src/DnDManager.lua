@@ -78,9 +78,6 @@ Class( "DnDManager", { __CONFIG_VERSION = "1.0.0-original" } )
 --- @return DnDManager
 --------------------------------------------------------------------------------
 function DnDManager:Init( params )
-    if self._widgets then return self end
-    self._widgets = {}
-    
     params = type( params ) == "table" and params or {}
     
     self._screenParams = common.GetPosConverterParams()
@@ -112,6 +109,9 @@ function DnDManager:Init( params )
         }
     end
     
+    if self._widgets then return self end
+    
+    self._widgets = {}
     self:_RegisterAllEvents()
     
     if ENABLE_TWIDGET then
@@ -587,12 +587,8 @@ function DnDManager:_ResizeAxis( plc, handlePlc, K, delta, limits )
 end
 --------------------------------------------------------------------------------
 local AXIS_DESCRIPTORS = {
-    {
-        align = "alignX", pos = "posX", highPos = "highPosX", size = "sizeX", scaleKey = "scaleX",
-    },
-    {
-        align = "alignY", pos = "posY", highPos = "highPosY", size = "sizeY", scaleKey = "scaleY",
-    },
+    { align = "alignX", pos = "posX", highPos = "highPosX", size = "sizeX", scaleKey = "scaleX" },
+    { align = "alignY", pos = "posY", highPos = "highPosY", size = "sizeY", scaleKey = "scaleY" },
 }
 --------------------------------------------------------------------------------
 --- @class DndParentSize
@@ -811,3 +807,6 @@ function DnDManager:_LoadConfig( info )
 
     info.wtMovable:SetPlacementPlain( config )
 end
+--------------------------------------------------------------------------------
+DnDManager:Init()
+--------------------------------------------------------------------------------

@@ -11,7 +11,6 @@
 			<Sizing>WIDGET_SIZING_INTERNAL</Sizing>
 		</Y>
 	</Placement>
-	<FormatFileRef href="../Texts/Alert.txt" />
 	<TextStyle>
 		<multiline>true</multiline>
 		<wrapText>false</wrapText>

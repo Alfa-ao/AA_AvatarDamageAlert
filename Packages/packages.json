@@ -2,6 +2,7 @@
     "version": "v2",
     "packages": [
         {
+            "version": "v1.5.0",
             "name": "DnDManager",
             "type": "Library",
             "execute": {
@@ -9,7 +10,7 @@
                     "src/DnDManager.lua"
                 ]
             },
-            "files": {
+            "ScriptFileRefs": {
                 "/Mods/SampleCommon/CoreScripts/ClassesImplementation.lua": 100,
                 "/Mods/SampleCommon/CoreScripts/AddonBaseUserMods.lua": 100,
                 "/Mods/SampleCommon/CoreScripts/AddonBase.lua": 100,
@@ -17,8 +18,7 @@
                 "src/DnDManager.lua": 20
             },
             "tag": "Alfa-ao/DnDManager",
-            "version": "v1.5.0",
-            "sha": "38ec6e5f79beb7678cc60f840306a7127f077b0c"
+            "sha": "f3db6c9171110befbe95de9e64a8be91ec2ea1a6"
         }
     ]
 }
